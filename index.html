@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIET Group of Institutions</title>
+    <link rel="icon" type="image/png" href="images/download.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2c5282;
+            --accent-color: #f44336;
+            --light-color: #ebf8ff;
+            --dark-color: #2d3748;
+            --text-color: #4a5568;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--accent-color);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Header Section */
+        .header {
+            min-height: 100vh;
+            width: 100%;
+            background-image: linear-gradient(rgba(26, 54, 93, 0.7), rgba(26, 54, 93, 0.7)), url('images/kiet-journal.jpg');
+            background-position: center;
+            background-size: cover;
+            position: relative;
+        }
+
+        nav {
+            display: flex;
+            padding: 20px 40px;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(26, 54, 93, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        nav img {
+            height: 60px;
+        }
+
+        .nav-links {
+            flex: 1;
+            text-align: right;
+        }
+
+        .nav-links ul li {
+            list-style: none;
+            display: inline-block;
+            padding: 8px 12px;
+            position: relative;
+        }
+
+        .nav-links ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-links ul li::after {
+            content: '';
+            width: 0%;
+            height: 2px;
+            background: var(--accent-color);
+            display: block;
+            margin: auto;
+            transition: var(--transition);
+        }
+
+        .nav-links ul li:hover::after {
+            width: 100%;
+        }
+
+        .fa-times, .fa-bars {
+            color: var(--white);
+            font-size: 24px;
+            cursor: pointer;
+            display: none;
+        }
+
+        .text-box {
+            width: 90%;
+            color: var(--white);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .text-box h1 {
+            font-size: 48px;
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .text-box p {
+            margin: 20px 0 40px;
+            font-size: 18px;
+            color: var(--light-color);
+        }
+
+        /* Course Section */
+        .course {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .course p {
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .course-col {
+            flex-basis: calc(33.33% - 30px);
+            background: var(--light-color);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: left;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .course-col:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .course-col h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* Campus Section */
+        .campus {
+            padding: 80px 0;
+            text-align: center;
+            background: #f8f9fa;
+        }
+
+        .campus p {
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+
+        .campus-col {
+            flex-basis: calc(33.33% - 30px);
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .campus-col img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .campus-col:hover img {
+            transform: scale(1.1);
+        }
+
+        .layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            background: rgba(26, 54, 93, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .campus-col:hover .layer {
+            opacity: 1;
+        }
+
+        .layer h3 {
+            color: var(--white);
+            font-size: 24px;
+            text-align: center;
+        }
+
+        /* Facilities Section */
+        .facilities {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .facilities p {
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+
+        .facilities-col {
+            flex-basis: calc(50% - 30px);
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .facilities-col img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid var(--accent-color);
+            margin-bottom: 15px;
+            transition: var(--transition);
+        }
+
+        .facilities-col:hover img {
+            transform: scale(1.05);
+        }
+
+        .facilities-col h3 {
+            font-size: 22px;
+            margin: 10px 0;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 80px 0;
+            text-align: center;
+            background: #f8f9fa;
+        }
+
+        .testimonials p {
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+
+        .testimonial-col {
+            flex-basis: calc(50% - 30px);
+            background: var(--white);
+            border-radius: 10px;
+            margin-bottom: 30px;
+            padding: 30px;
+            display: flex;
+            align-items: flex-start;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .testimonial-col:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .testimonial-col img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-right: 20px;
+            object-fit: cover;
+        }
+
+        .testimonial-content {
+            text-align: left;
+        }
+
+        .testimonial-content h3 {
+            margin-top: 0;
+        }
+
+        .testimonial-content .fa-star {
+            color: #ffc107;
+            margin-right: 2px;
+        }
+
+        /* Call to Action Section */
+        .cta {
+            padding: 100px 0;
+            text-align: center;
+            background-image: linear-gradient(rgba(156, 88, 88, 0.3), rgba(0, 0, 0, 0.9)), url('images/banner2.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+        }
+
+        .cta h1 {
+            color: var(--white);
+            margin-bottom: 30px;
+        }
+
+        /* Footer Section */
+        .footer {
+            padding: 60px 0 30px;
+            text-align: center;
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .footer h4 {
+            color: var(--white);
+            margin-bottom: 25px;
+        }
+
+        .footer p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .icons {
+            margin-bottom: 30px;
+        }
+
+        .icons i {
+            color: var(--white);
+            margin: 0 10px;
+            font-size: 24px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .icons i:hover {
+            color: var(--accent-color);
+        }
+
+        .footer .fa-heart {
+            color: var(--accent-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .course-col, .campus-col {
+                flex-basis: calc(50% - 30px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .text-box h1 {
+                font-size: 36px;
+            }
+            
+            .text-box p {
+                font-size: 16px;
+            }
+            
+            .nav-links {
+                position: fixed;
+                background: var(--accent-color);
+                height: 100vh;
+                width: 200px;
+                top: 0;
+                right: -200px;
+                text-align: left;
+                z-index: 2;
+                transition: var(--transition);
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .nav-links ul {
+                padding: 30px;
+            }
+            
+            .nav-links ul li {
+                display: block;
+                margin-bottom: 20px;
+            }
+            
+            .fa-times, .fa-bars {
+                display: block;
+                font-size: 28px;
+            }
+            
+            .course-col, .campus-col, .facilities-col, .testimonial-col {
+                flex-basis: 100%;
+            }
+            
+            .testimonial-col {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .testimonial-col img {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 15px 20px;
+            }
+            
+            nav img {
+                height: 50px;
+            }
+            
+            .text-box h1 {
+                font-size: 28px;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <section class="header">
+        <nav>
+            <a href="index.html"><img src="images/logo.png" alt="KIET"></a>
+            <div class="nav-links" id="navLinks">
+                <i class="fa fa-times" onclick="hideMenu()"></i>
+                <ul>
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li><a href="course.html">COURSES</a></li>
+                    <li><a href="blog.html">BLOG</a></li>
+                    <li><a href="contact.html">CONTACT</a></li>
+                </ul>
+            </div>
+            <i class="fa fa-bars" onclick="showMenu()"></i>
+        </nav>
+
+        <div class="text-box">
+            <h1>KIET GROUP OF INSTITUTIONS</h1>
+            <p>Educating And Nurturing Students For Global Citizenship</p>
+            <a href="/about.html" class="btn">Visit us to know more</a>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="course">
+        <div class="container">
+            <h1>Courses We Offer</h1>
+            <p>KIET College offers a diverse range of programs designed to meet the aspirations of students and the demands of
+            industry. From intermediate and undergraduate degrees to postgraduate and specialized programs, our courses combine
+            academic excellence with practical learning, ensuring holistic development and career readiness.</p>
+
+
+            <div class="row">
+                <div class="course-col">
+                <h3>Intermediate</h3>
+                <p>KIET College provides comprehensive intermediate programs that build a strong academic foundation in science,
+                    commerce, and arts. Our curriculum blends theoretical knowledge with practical exposure, helping students develop
+                    critical thinking and problem-solving skills. With experienced faculty, modern labs, and personalized guidance,
+                    we prepare learners to excel in competitive exams as well as higher studies. At KIET, education goes beyond
+                    classrooms, encouraging innovation, discipline, and leadership qualities among students for a successful future.</p>
+                </div>
+
+               <div class="course-col">
+                <h3>Degree</h3>
+                <p>KIET College offers a wide range of undergraduate and postgraduate degree programs in engineering, management,
+                    computer applications, and allied sciences. The curriculum is designed to blend academic excellence with industry
+                    relevance, ensuring students gain both knowledge and practical expertise. Through advanced laboratories,
+                    research opportunities, and mentorship, we focus on nurturing innovation, teamwork, and leadership. With strong
+                    placement support and industry collaborations, KIET empowers graduates to build successful careers and contribute
+                    effectively to society.</p>
+                </div>
+
+                <div class="course-col">
+                <h3>Post Graduation</h3>
+                <p>KIET College provides advanced postgraduate programs in engineering, management, computer applications, and
+                    applied sciences that emphasize research, innovation, and industry relevance. Our courses are structured to
+                    enhance analytical thinking, technical expertise, and leadership qualities, preparing students for specialized
+                    careers as well as higher research opportunities. With access to modern laboratories, expert faculty guidance,
+                    and strong industry linkages, postgraduates at KIET are empowered to contribute meaningfully to professional
+                    fields, global challenges, and societal development.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Campus Section -->
+    <section class="campus">
+        <div class="container">
+            <h1>Our Campus</h1>
+            <p>The KIET College campus provides a vibrant and student-friendly environment with modern classrooms, advanced
+            laboratories, well-stocked libraries, and excellent sports facilities. Surrounded by greenery and equipped with
+            state-of-the-art infrastructure, the campus fosters both academic and personal growth. A safe and inclusive
+            atmosphere ensures students can focus on learning, innovation, and holistic development, making KIET a hub of
+            opportunities and lifelong experiences.</p>
+
+
+            <div class="row">
+                <div class="campus-col">
+                    <img src="images/lib.jpg" alt="Library">
+                    <div class="layer">
+                        <h3>LIBRARY</h3>
+                    </div>
+                </div>
+                <div class="campus-col">
+                    <img src="images/NCC.jpeg" alt="NCC">
+                    <div class="layer">
+                        <h3>NCC</h3>
+                    </div>
+                </div>
+                <div class="campus-col">
+                    <img src="images/577738652.jpg" alt="Chemistry Lab">
+                    <div class="layer">
+                        <h3>CHEMISTRY LAB</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section class="facilities">
+        <div class="container">
+            <h1>Our Facilities</h1>
+                <p>KIET College is committed to providing world-class facilities that ensure comfort, growth, and overall
+                development of students during their academic journey.</p>
+
+                <div class="row">
+                    <div class="facilities-col">
+                        <img src="images/cafeteria-img4.jpg" alt="Cafeteria">
+                        <h3>Tasty and Healthy Food</h3>
+                        <p>The campus cafeteria at KIET offers a wide variety of nutritious and hygienic meals in a clean,
+                        student-friendly environment, ensuring health and taste go hand in hand.</p>
+                    </div>
+                    <div class="facilities-col">
+                        <img src="images/1745477350php5OJXD4.jpeg" alt="Playground">
+                        <h3>Modern Playground</h3>
+                        <p>KIET provides excellent sports and recreational facilities with a spacious playground that promotes
+                        physical fitness, team spirit, and overall well-being among students.</p>
+                    </div>
+                </div>
+
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h1>What Our Student Says</h1>
+            <p>KIET College focuses on academic excellence and holistic growth, providing students with the skills,
+            knowledge, and confidence needed to excel in their careers and future endeavors.</p>
+            <div class="row">
+                <div class="testimonial-col">
+                    <img src="images/GOVINDA.jpeg" alt="Student">
+                    <div class="testimonial-content">
+                        <h3>College Infrastructure:</h3>
+                        <p>The infrastructure of our college is good, and the whole campus is air-conditioned. Classrooms have
+                            a projector, and the library is also quite good. Facilities in our hostel are good, and there is an
+                            availability of automatic washing machines. Drinking water is good, and washrooms are properly
+                            cleaned in a daily routine.</p>
+
+                        <h3>Academics: </h3>
+                        <p>Faculty members are good and quite friendly. Overall, the teaching quality is good. This course
+                            curriculum is relevant, but there is no availability of industry visit program. It will provide you
+                            amazing experience. Also the faculty is very cooperative and wise.</p>
+                        
+                        <h3>Placements:</h3>
+                        <p>The placements are really good here. Many well-known companies visited the campus to give great
+                            opportunities to the students. The placement cell and committee are really helpful. The packages
+                            offered by the company is also good, it varies from post to post and from company to company</p>
+                        
+                        <p>"Do something now;your future self will thank you for later".</p>
+                        <h3>Richa Thakur</h3>
+                        <div class="rating">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-col">
+                    <img src="images/my_pic.jpg" alt="Student">
+                    <div class="testimonial-content">
+                        <h3>"Knowledge is Within Your Grasp"</h3>
+                        <h4>College Infrastructure:</h4>
+                        <p>The infrastructure is really eye catching.all the necessary labs and libraries are there. If u wanna learn something there's no restriction for it.The infrastructure and facilities available on campus are amongst the very best. It is a wholly self-contained campus comprising of everything that students on campus would ever require. Come; see it to believe</p>
+                        
+                        <h4>Academics:</h4>
+                        <p>Academics and faculties both are good and yes syllabus and course updates time to time.Particals are pretty interesting. Classes are chill and often enjoyable. They lack in some places , but it still good.</p>
+                        
+                        <h4>Campus Life:</h4>
+                        <p>Campus life is also gud.there are many clubs which perform various activities timely. And the gud part it's in the middle of the village. So u can enjoy the peacefull environment.So you can come to have a look of beauty of nature.</p>
+                        
+                        <p>"Excellence is not a skill.It is an attitude."</p>
+                        <h3>Deepanshu Bhargav</h3>
+                        <div class="rating">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="cta">
+        <div class="container">
+            <h1>Enroll For Our Various Courses</h1>
+            <a href="/contact.html" class="btn">CONTACT US</a>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <section class="footer">
+        <div class="container">
+            <h4>About Us</h4>
+            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Odio enim aspernatur, officiis sequi voluptatem
+                facere similique ab iure esse libero ad natus blanditiis.</p>
+            <div class="icons">
+              <i class="fab fa-facebook"></i>
+<i class="fab fa-twitter"></i>
+<i class="fab fa-instagram"></i>
+<i class="fab fa-linkedin"></i>
+
+            </div>
+            <p>Made With <i class="fa fa-heart"></i> By KIET ERP</p>
+        </div>
+    </section>
+
+    <!-- JavaScript for Toggle Menu -->
+    <script>
+        var navLinks = document.getElementById("navLinks");
+        
+        function showMenu() {
+            navLinks.classList.add("active");
+        }
+        
+        function hideMenu() {
+            navLinks.classList.remove("active");
+        }
+    </script>
+</body>
+
+</html>
